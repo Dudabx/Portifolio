@@ -1,0 +1,833 @@
+*{
+  margin: 0;
+  padding:0 ;
+  box-sizing: border-box;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+  }
+  @media (max-width: 992px) {
+  body {
+    font-size: 16px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .menu a {
+    margin: 5px;
+    font-size: 0.95rem;
+  }
+
+  .principal {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .principal img {
+    width: 250px;
+    height: auto;
+  }
+
+  .texto {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  .projeto, .habilidades {
+    padding: 20px;
+  }
+
+  .projeto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu a {
+    display: block;
+    font-size: 1rem;
+    padding: 8px;
+  }
+
+  .principal {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .principal img {
+    width: 200px;
+    margin-bottom: 15px;
+  }
+
+  h1, h2, h3 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .botao-hover, .botao-curriculo {
+    width: 100%;
+    max-width: 250px;
+    margin: 10px auto;
+  }
+
+  .projeto-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+  }
+
+  .habilidades ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .menu {
+    gap: 5px;
+  }
+
+  .menu a {
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .principal img {
+    width: 180px;
+  }
+
+  .habilidades ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+  .container {
+    /* Estilos do container (opcional) */
+    position: relative; /* Importante para o posicionamento absoluto do botão */
+    
+  
+  }
+  
+  .botao-hover {
+    /* Oculta o botão por padrão */
+    display: none;
+    
+    
+    /* Estilos do botão (opcional) */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza o botão */
+  }
+  
+  .container:hover .botao-hover {
+    /* Exibe o botão quando o cursor estiver sobre o container */
+    display: block;
+  }
+  .botao-hover {
+    display: none;
+    opacity: 0; /* Começa com opacidade 0 */
+    transition: opacity 0.3s ease-in-out; /* Adiciona uma transição */
+    /* ... outros estilos */
+    
+  }
+  
+  .container:hover .botao-hover {
+    display: block;
+    opacity: 1; /* Mostra com opacidade 1 */
+  }
+  .switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #41423e;
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px #4a4e43;
+  
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+ 
+  @font-face {
+    font-family:bubly ;
+    src: url(obostartest-regular.otf);
+  }
+  
+  @font-face {
+    font-family:narnia ;
+    src: url(ADELIA.otf);
+  }
+  
+  @font-face {
+    font-family:brice ;
+    src: url(Hagrid-Text-Extrabold-trial.ttf);
+  }
+  @font-face {
+    font-family:poster ;
+    src: url(THE\ POSTER\ FONT\ \(DEMO\).ttf);
+  }
+  @font-face {
+    font-family:midnit ;
+    src: url(Midnight\ Gelactic\ Italic\ DEMO\ VERSION.tt);
+  }
+  body { background-color: rgb(255, 255, 255);}
+  
+  .menu{
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      margin-bottom: 2%;
+      margin-top: 4vh;
+      gap: 45px;
+      text-decoration: none;
+        font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+  }
+  .menu a{
+      color: #000000;
+      text-decoration: none;
+      margin-top: 3vh;
+      font-size: 2vh;
+  }
+  .txt {
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      margin-top: 17%;
+      font-size: 10vh;
+      font-style: italic;
+      font-weight: 100%;
+      color: #000000;
+      
+
+
+  }
+  .icons{
+      justify-content: right;
+      align-items: right;
+      display: flex;
+  }
+  
+  #inicio{
+      height: 990px;
+  background-color: rgb(36, 37, 37);
+      background-repeat: no-repeat;
+      background-size: 100%;
+       background-position: center;
+  
+  }
+  #eu img{
+     width: 30vh;
+     height: 30vh;
+     margin-left: 110vh;
+     margin-top: -20vh;
+  }
+  #portifolio{
+      color: #000000;
+      display: flex; 
+      justify-content: center ;
+     align-items: center;
+  margin-top: 50vh;
+  height: 97px;
+  font-family: bubly;
+  font-size: 18vh;
+  }
+  .welcome>p{
+      font-size: 30vh;
+  }
+  
+  
+  #inicial { width: 100%;
+      overflow-y: hidden;
+  height: 100vh;
+  position: relative;}
+  
+  
+  #cabecalho 
+  {padding-top: 2%;
+   height: 10vh;  
+   display: flex; 
+   justify-content: center ;
+  align-items: center;
+  gap: 5vh;
+  color: rgb(0, 0, 0);
+  font-family: 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;}
+  
+  
+   .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+  
+    .intro {  
+      height: 990px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+  
+    
+    .welcome {
+      color: #b084ff;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    
+    .intro h2 {
+      font-size: 32px;
+    }
+    
+    .verde {
+      color: #b4ff4f;
+    }
+    
+    .roxo {
+      color: #b084ff;
+    }
+    
+    .descricao {
+      max-width: 500px;
+      font-size: 15px;
+      color: #000000;
+    }
+    
+    .foto img {
+      width: 30vh;
+      height: 30vh;
+      border-radius: 50%;
+      border: 2px solid #b084ff;
+      margin-right: 30vh;
+    }
+    h2{
+      color: #8bcc37;
+      margin-top: 7vh;
+      gap: 5px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-style: normal;
+    
+  
+    }
+    h3{
+      color: #000000;
+      text-decoration: none;
+      font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+
+    }
+    .texto{
+  margin-left: 40vh;
+  font-size: 10%;
+    }
+    #habilidades {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20vh;
+      flex-wrap: wrap;
+    }
+    
+  .software{
+  margin-left: 40vh;
+  }
+     #b0{
+      color: #f7f7f7;
+      background-color: #575454;
+  
+     }
+  
+     #b1{
+      background-color: #b4ff4f;
+     }
+    .bolinhas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+      margin-top: 10vh;
+      text-align: center;
+    
+    }
+    
+    .bolinhas div {
+      border: 2px solid #b084ff;
+      width: 60px;
+      height: 60px;
+   
+      border-radius: 100%;
+    }
+    .bolinhas2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+      height: 30px;
+    }
+      
+  
+      .foto {
+        width: 300px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+  
+  
+    .bolinhas2 div {
+      width: 40px;
+      height: 40px;
+      background-color: #b084ff;
+      border-radius: 50%;
+    }
+  
+    .curriculo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: -5vh;
+      height: 30px;
+    
+   
+    }
+    #dc{
+      margin-left: -3vh;
+      text-decoration: none;
+        font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: #b084ff;
+    }
+    #ds{
+      margin-left: -12vh;
+      text-decoration: none;
+        font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: #b084ff;
+    }
+    #dsc{
+      margin-left: 1vh;
+      text-decoration: none;
+        font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: #b084ff;
+    }
+   
+  
+  
+    #CONTATO {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      
+      padding: 20px;
+      margin-top: 70vh;
+    }
+  
+    #txt{font-family: brice;
+  margin-top: 10vh;
+  margin-left: 1vh;
+    }
+  
+    #CONTATO .icones {
+    border: 2;
+         width: 100px;
+      height: 100px;
+  margin-top: -50vh;
+      border-radius: 50%;
+         border: 2px solid #b084ff;
+         text-decoration: none;
+         
+    }
+    #figma{color: #b084ff;}
+    #CONTATO img {
+      width: 50px;
+      height: 50px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-left: 03vh;
+      
+    }
+    
+    #CONTATO .icones span {
+      display: block;
+      font-size: 14px;
+  
+    }
+     hr
+     {
+      width: 5px;
+      color: #000;
+     }
+    .CONTATO .icones:hover {
+      color: #6a0dad; 
+    }
+    
+    .bolinha {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+      height: 30px;
+      margin-left: -5px;
+  
+    }
+    #iconi{
+      margin-top: -2vh;
+      margin-left:0.8vh;
+   
+    }
+    .bolinha div {
+      width: 40px;
+      height: 40px;
+      background-color: #b084ff;
+      border-radius: 50%;
+    }
+    
+    .curriculo a {
+      display: inline-block;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #000000;
+      background-color: #ad74c5;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      border-radius: 50px;
+      min-width: 160px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      margin-right: 28px;
+      text-decoration: none;
+    }
+    .skills{
+      margin-right: 40vh;
+    }
+  
+    li{
+      color: #000000;
+      margin-top: 30px;
+      font-size: 40px;
+    }
+  
+    #projects {
+      margin-top: -9vh;
+      text-align: center;
+      display: grid;
+      grid: 100px / 1fr 1fr;
+      gap: 50px;
+      margin-top: 2vh;
+    }
+
+    #img_botao button{
+      width: 40px;
+      height: 40px;
+      background-color: #b084ff;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #000000;
+      background-color: #ad74c5;
+      color: #ccc;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      border-radius: 50px;
+      min-width: 160px;
+
+      margin-bottom: 10px;
+      margin-left: -5vh;
+      text-decoration: none;
+      transform: translate(-10%,-500%);
+      text-decoration: none;
+      font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  
+    }
+    .p{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 93vh;
+      height: 30%;
+      margin-bottom: 4%;
+    }
+
+    #projects h2 {
+      color:#b084ff;
+      font-size: 30px;
+      margin-bottom: 30px;
+      font-style: italic;
+      font-family: poppins;
+    }
+    
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 60px;
+      height: 60vh;
+      justify-content: center;
+      align-items: center;
+      margin-left: -105vh;
+      margin-top: 20vh;
+    }
+    
+    .card {
+      width: 800px;
+      background-color:#ffffff;
+      border: 2px solid #b084ff;
+      border-radius: 15px;
+      padding: 15px;   
+    }
+    
+    .card h4 {
+      color:#b084ff;
+      margin-bottom: 10px;
+      font-family: poppins;
+    }
+.projetos{
+      width: 100%;
+      height: 320px;
+      background-color: #2a2a2a;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      /* z-index: 1000; */
+      /* position: relative; */
+    }
+    :hover .projetos {
+      transform: scale(1.05);
+      filter: brightness(0.6);
+    
+    }
+    :hover 
+    .projetos:hover #img_botao button{
+      /* z-index: 1000; */
+      display: block;
+    }
+
+.darkmode p{
+  color: #9288a5;
+}
+    #apresentacao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      gap: 40px;
+      margin-top: 20vh;
+   
+  }
+  
+  .imagem img {
+      width: 340px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .texto {
+      max-width: 600px;
+  }
+  
+
+
+
+  h1 {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-top: 20px;
+  }
+  
+  .rosa {
+      color: #8bcc37;
+  
+  }
+  
+  .azul {
+      color: #2979ff;
+      background-color: #e9f0ff;
+      padding: 4px 8px;
+      border-radius: 4px;
+  }
+  
+  p {
+   text-decoration: none;
+        font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+      margin-top: 16px;
+      font-size: 20px;
+      color: #201f1f;
+  }
+    #linha{
+      height: 3px;
+  border-top: 1px solid #000;
+      background-color: rgb(43, 77, 107);
+    }
+ .texto{
+  margin-left: 40vh;
+  font-size: 10%;
+    }
+    .texto>h1{
+      display: flex;
+      font-family: adelia;
+    }
+
+.darkmode .menu a{
+      color: rgb(255, 255, 255);
+    }
+    .darkmode #INICIO{
+      background-color: rgb(0, 0, 0);
+    }
+
+    .darkmode #portifolio{
+      color: #ffffff;
+    }
+   .darkmode .apresentacao{
+    background-color: #000;
+   }
+   .darkmode .texto p{
+    color: #ffffff;
+   }
+   .darkmode {
+    background-color: #000;
+
+   }
+   .darkmode #txt{
+    color: #dfc3f1;
+   }
+ #ver{
+  margin-top: 28vh;
+  margin-left: 65vh;
+  border-radius: 3vh;
+  height: 5vh;
+    width: 10vh;
+ }
+ .darkmode h3{
+  color: #dfc3f1;
+ }
+ .darkmode .menu a{
+  color: rgb(255, 255, 255);
+}
+.darkmode #INICIO{
+  background-color: rgb(0, 0, 0);
+}
+
+.darkmode #portifolio{
+  color: #ffffff;
+}
+.darkmode .apresentacao{
+background-color: #000;
+}
+.darkmode .texto{
+color: #ffffff;
+}
+
+.darkmode .card{
+  background-color: #000;
+}
+.darkmode #b0{
+  background-color:#b084ff;
+  color: #f7f7f7;
+}
+
+.darkmode #eu{
+  content: url(unnamed-removebg-preview\ \(8\).png);
+  width: 30vh;
+     height: 30vh;
+     margin-left: 110vh;
+     margin-top: -20vh;
+}
+
+input {border: 0px;
+  border-bottom: solid 1px }
+  input:focus { border: solid 1px limegreen;
+    outline: none
+  }
+  
+  input:hover { border: solid 1px red}
+
